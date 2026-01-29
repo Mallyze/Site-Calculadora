@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <style>
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            background-color: rgb(238, 255, 236);
+
+        }
+
+        .container {
+            
+            background: rgb(182, 255, 186);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 8px 8px rgb(151, 0, 93);
+        }
+
+        button {
+            border-radius: 7px;
+            background-color: rgb(250, 173, 221);
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px; 
+        }
+
+        button:hover {
+            background-color: rgb(236, 8, 115);
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+         <h1>Calculadora de soma e subtração</h1>
+         <p>Digite o primeiro numero: </p>
+         <input type="number" id="num1">
+
+         <p>Digite o segundo numero: </p>
+         <input type="number" id="num2">
+
+         <br>
+         <button onclick="somar()">Somar</button>
+         <div id="resultado"></div>
+        
+    </div>
+
+      <script>
+        function somar() {
+            let numero1 = document.getElementById("num1").value;
+            let numero2 = document.getElementById("num2").value;
+
+            let resultado = document.getElementById("resultado");
+            resultado.innerHTML = "";
+
+            if (numero1 == "" ||  numero2 == "") {
+                resultado.innerHTML = "<br>" + "Por favor, insira ambos os números.";
+
+            }else{
+
+            resultado.innerHTML = "<br>" + "A soma é: " + (Number(numero1) + Number(numero2));
+            }
+
+        }
+            
+        </script>
+    
+</body>
+</html>
